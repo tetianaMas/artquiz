@@ -11,7 +11,7 @@ export function homePageTemplate() {
             <div class="logo-icon"></div>
           </div>
           <p class="subtitle">
-            Identify iconic world masterpieces and their creators across twelve curated eras.
+            Guess famous paintings and the artists who created them.
           </p>
           <div class="buttons-wrapper buttons-container-js">
             <a class="category-btn artists-btn artists-btn-js" href="#categories-artist">Artist Quiz</a>
@@ -19,7 +19,7 @@ export function homePageTemplate() {
           </div>
         </div>
         <footer class="home-footer">
-          <span class="home-footer-brand">Art Quiz Gallery</span>
+          <span class="home-footer-brand">Art Quiz Gallery © 2026</span>
         </footer>
       </main>`;
 }

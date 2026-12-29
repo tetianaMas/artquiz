@@ -7,6 +7,7 @@ const routes = {
 };
 
 const appRoot = document.getElementById('app');
+let currentPage = null;
 
 export function navigate(routeName) {
   const currentRoute = routes[routeName];
@@ -17,7 +18,11 @@ export function navigate(routeName) {
     PageComponent = currentRoute;
     currentRouteName = routeName;
   }
+
+  currentPage?.destroy?.();
+  currentPage = new PageComponent();
   appRoot.innerHTML = '';
-  appRoot.insertAdjacentHTML('beforeend', new PageComponent().render());
+  appRoot.insertAdjacentHTML('beforeend', currentPage.render());
+  currentPage.bindEvents?.(appRoot);
   window.location.hash = currentRouteName;
 }

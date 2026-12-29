@@ -1,3 +1,5 @@
+import { footerTemplate } from '../../components/footer/footerTemplate.js';
+
 export function homePageTemplate() {
   return `
       <main class="main home">
@@ -13,13 +15,11 @@ export function homePageTemplate() {
           <p class="subtitle">
             Guess famous paintings and the artists who created them.
           </p>
-          <div class="buttons-wrapper buttons-container-js">
-            <a class="category-btn artists-btn artists-btn-js" href="#categories-artist">Artist Quiz</a>
-            <a class="category-btn pictures-btn pictures-btn-js" href="#categories-pictures">Pictures Quiz</a>
+          <div class="buttons-wrapper" data-buttons-container>
+            <a class="category-btn artists-btn" href="#categories-artist" data-quiz-mode="artist">Artist Quiz</a>
+            <a class="category-btn pictures-btn" href="#categories-pictures" data-quiz-mode="pictures">Pictures Quiz</a>
           </div>
         </div>
-        <footer class="home-footer">
-          <span class="home-footer-brand">Art Quiz Gallery © 2026</span>
-        </footer>
+        ${footerTemplate()}
       </main>`;
 }

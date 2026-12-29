@@ -1,26 +1,29 @@
 import { HomePage } from '../pages/home/HomePage.js';
 import { SettingsPage } from '../pages/settings/SettingsPage.js';
+import { CategoriesPage } from '../pages/categories/CategoriesPage.js';
 
 const routes = {
-  home: HomePage,
-  settings: SettingsPage,
+  home: () => new HomePage(),
+  settings: () => new SettingsPage(),
+  'categories-artist': () => new CategoriesPage('artist'),
+  'categories-pictures': () => new CategoriesPage('pictures'),
 };
 
 const appRoot = document.getElementById('app');
 let currentPage = null;
 
 export function navigate(routeName) {
-  const currentRoute = routes[routeName];
-  let PageComponent = HomePage;
+  const createPage = routes[routeName];
+  let pageFactory = routes.home;
   let currentRouteName = 'home';
 
-  if (currentRoute) {
-    PageComponent = currentRoute;
+  if (createPage) {
+    pageFactory = createPage;
     currentRouteName = routeName;
   }
 
   currentPage?.destroy?.();
-  currentPage = new PageComponent();
+  currentPage = pageFactory();
   appRoot.innerHTML = '';
   appRoot.insertAdjacentHTML('beforeend', currentPage.render());
   currentPage.bindEvents?.(appRoot);

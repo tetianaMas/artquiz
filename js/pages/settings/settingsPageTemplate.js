@@ -7,12 +7,12 @@ export function settingsPageTemplate(settings) {
       <main class="main settings">
         <header class="settings-header">
           <div class="settings-nav-left">
-            <a class="settings-back-btn" href="#home" aria-label="Back to home">
+            <a class="settings-back-btn" href="#home">
               <img class="settings-nav-icon" src="./assets/svg/arrow-back.svg" alt="" width="24" height="24">
             </a>
             <h1 class="settings-page-title">Settings</h1>
           </div>
-          <a class="settings-close-btn" href="#home" aria-label="Close settings">
+          <a class="settings-close-btn" href="#home">
             <img class="settings-nav-icon" src="./assets/svg/close.svg" alt="" width="24" height="24">
           </a>
         </header>
@@ -28,14 +28,13 @@ export function settingsPageTemplate(settings) {
                 max="100"
                 value="${volume}"
                 style="--volume-percent: ${volume}%"
-                aria-label="Volume"
                 data-volume-slider
               >
               <div class="volume-icons">
-                <button class="volume-icon-btn" type="button" aria-label="Mute volume" data-volume-mute>
+                <button class="volume-icon-btn" type="button" data-volume-mute>
                   <img class="volume-icon" src="./assets/svg/volume-mute.svg" alt="" width="24" height="24">
                 </button>
-                <button class="volume-icon-btn" type="button" aria-label="Max volume" data-volume-max>
+                <button class="volume-icon-btn" type="button" data-volume-max>
                   <img class="volume-icon" src="./assets/svg/volume-down.svg" alt="" width="24" height="24">
                 </button>
               </div>
@@ -50,8 +49,7 @@ export function settingsPageTemplate(settings) {
                 class="toggle-switch"
                 type="button"
                 role="switch"
-                aria-checked="${isTimed}"
-                aria-label="Toggle timed game"
+                data-checked="${isTimed}"
                 data-time-game-toggle
               >
                 <span class="toggle-thumb"></span>
@@ -65,7 +63,6 @@ export function settingsPageTemplate(settings) {
               <button
                 class="stepper-btn stepper-btn--minus"
                 type="button"
-                aria-label="Decrease time"
                 data-time-minus
                 ${timeToAnswer <= 5 ? 'disabled' : ''}
               >−</button>
@@ -73,7 +70,6 @@ export function settingsPageTemplate(settings) {
               <button
                 class="stepper-btn stepper-btn--plus"
                 type="button"
-                aria-label="Increase time"
                 data-time-plus
                 ${timeToAnswer >= 30 ? 'disabled' : ''}
               >+</button>

@@ -50,7 +50,7 @@ export class SettingsPage {
     const syncUI = () => {
       slider.value = String(this.state.volume);
       slider.style.setProperty('--volume-percent', `${this.state.volume}%`);
-      toggleBtn.setAttribute('aria-checked', String(this.state.isTimed));
+      toggleBtn.dataset.checked = String(this.state.isTimed);
       statusText.textContent = this.state.isTimed ? 'On' : 'Off';
       timeAnswerGroup.classList.toggle('settings-group--disabled', !this.state.isTimed);
       timeValueEl.textContent = String(this.state.timeToAnswer);

@@ -4,7 +4,7 @@ export function homePageTemplate() {
   return `
       <main class="main home">
         <header class="home-header">
-          <a class="settings-btn" href="#settings" aria-label="Settings">
+          <a class="settings-btn" href="#settings">
             <img class="settings-icon" src="./assets/svg/settings.svg" alt="" width="36" height="36">
           </a>
         </header>

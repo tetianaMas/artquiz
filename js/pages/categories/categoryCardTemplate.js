@@ -13,7 +13,6 @@ export function categoryCardTemplate(category, score) {
         class="category-card-media"
         type="button"
         data-category-id="${category.id}"
-        aria-label="${isPlayed ? `Play ${category.name} again` : `Start ${category.name} quiz`}"
       >
         <img
           class="category-card-img"

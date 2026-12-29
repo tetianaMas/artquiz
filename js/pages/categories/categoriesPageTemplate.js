@@ -9,15 +9,15 @@ export function categoriesPageTemplate({ mode, categories, progress }) {
   return `
     <main class="main categories" data-categories-mode="${mode}">
       <header class="categories-header">
-        <a class="categories-logo-link" href="#home" aria-label="Go to home">
+        <a class="categories-logo-link" href="#home">
           <img class="categories-logo" src="./assets/svg/logo.svg" alt="Art Quiz" width="166" height="62">
         </a>
-        <nav class="categories-nav" aria-label="Main navigation">
+        <nav class="categories-nav">
           <a class="categories-nav-link" href="#home">Home</a>
-          <a class="categories-nav-link categories-nav-link--active" href="#categories-${mode}" aria-current="page">Categories</a>
+          <a class="categories-nav-link categories-nav-link--active" href="#categories-${mode}">Categories</a>
           <a class="categories-nav-link" href="#score">Score</a>
         </nav>
-        <a class="categories-settings-btn" href="#settings" aria-label="Settings">
+        <a class="categories-settings-btn" href="#settings">
           <img class="categories-settings-icon" src="./assets/svg/settings.svg" alt="" width="20" height="20">
         </a>
       </header>
@@ -29,17 +29,17 @@ export function categoriesPageTemplate({ mode, categories, progress }) {
         </div>
       </section>
 
-      <nav class="categories-tabbar" aria-label="Mobile navigation">
+      <nav class="categories-tabbar">
         <a class="categories-tabbar-link" href="#home">
-          <span class="categories-tabbar-icon categories-tabbar-icon--home" aria-hidden="true"></span>
+          <span class="categories-tabbar-icon categories-tabbar-icon--home"></span>
           <span>Home</span>
         </a>
-        <a class="categories-tabbar-link categories-tabbar-link--active" href="#categories-${mode}" aria-current="page">
-          <span class="categories-tabbar-icon categories-tabbar-icon--categories" aria-hidden="true"></span>
+        <a class="categories-tabbar-link categories-tabbar-link--active" href="#categories-${mode}">
+          <span class="categories-tabbar-icon categories-tabbar-icon--categories"></span>
           <span>Categories</span>
         </a>
         <a class="categories-tabbar-link" href="#score">
-          <span class="categories-tabbar-icon categories-tabbar-icon--score" aria-hidden="true"></span>
+          <span class="categories-tabbar-icon categories-tabbar-icon--score"></span>
           <span>Score</span>
         </a>
       </nav>

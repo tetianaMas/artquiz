@@ -199,7 +199,7 @@
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
-.toggle-switch[aria-checked='true'] {
+.toggle-switch[data-checked='true'] {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
 }
@@ -213,7 +213,7 @@
   transition: transform var(--transition-base);
 }
 
-.toggle-switch[aria-checked='true'] .toggle-thumb {
+.toggle-switch[data-checked='true'] .toggle-thumb {
   transform: translateX(22px);
 }
 

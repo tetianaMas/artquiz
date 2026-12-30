@@ -6,9 +6,9 @@ export const CATEGORIES = [
   { id: 'expressionism', name: 'Expressionism', image: './assets/img/categories/expressionism.png', total: 10 },
   { id: 'avant-garde', name: 'Avant-garde', image: './assets/img/categories/avant-garde.png', total: 10 },
   { id: 'renaissance', name: 'Renaissance', image: './assets/img/categories/renaissance.png', total: 10 },
-  { id: 'surrealism', name: 'Surrealism', image: './assets/img/categories/surrealism.png', total: 10 },
-  { id: 'kitsch', name: 'Kitsch', image: './assets/img/categories/kitsch.png', total: 10 },
-  { id: 'minimalism', name: 'Minimalism', image: './assets/img/categories/minimalism.png', total: 10 },
+  { id: 'romanticism', name: 'Romanticism', image: './assets/img/categories/surrealism.png', total: 10 },
+  { id: 'baroque', name: 'Baroque', image: './assets/img/categories/kitsch.png', total: 10 },
+  { id: 'art-nouveau', name: 'Art Nouveau', image: './assets/img/categories/minimalism.png', total: 10 },
   { id: 'interior', name: 'Interior', image: './assets/img/categories/interior.png', total: 10 },
   { id: 'animals', name: 'Animals', image: './assets/img/categories/animals.png', total: 10 },
 ];

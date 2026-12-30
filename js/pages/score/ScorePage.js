@@ -1,46 +1,41 @@
-import { CATEGORIES } from '../../services/categoriesData.js';
+import { CategoriesService } from '../../services/categoriesService.js';
+import { PaintingsService } from '../../services/paintingsService.js';
+import { StorageService } from '../../services/storageService.js';
 import { scorePageTemplate } from './scorePageTemplate.js';
-
-const RESULTS_STORAGE_KEY = 'artquiz-results';
-const ITEMS_PER_PAGE = 10;
-
-function loadPaintingResults(mode) {
-  try {
-    const raw = localStorage.getItem(RESULTS_STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed?.[mode] && typeof parsed[mode] === 'object' ? parsed[mode] : {};
-  } catch {
-    return {};
-  }
-}
-
-function buildRoundItems(category, results) {
-  return Array.from({ length: ITEMS_PER_PAGE }, (_, index) => {
-    const id = `${category.id}-${index + 1}`;
-    const saved = results[id];
-    return {
-      id,
-      name: saved?.name || `${category.name} #${index + 1}`,
-      author: saved?.author || 'Unknown Artist',
-      year: saved?.year || '—',
-      image: saved?.image || category.image,
-      isCorrect: typeof saved?.isCorrect === 'boolean' ? saved.isCorrect : null,
-    };
-  });
-}
 
 export class ScorePage {
   constructor(mode = 'artist') {
     this.mode = mode;
+    this.categoriesService = new CategoriesService();
+    this.paintingsService = new PaintingsService();
+    this.storageService = new StorageService();
+    this.categories = this.categoriesService.getCategories();
     this.currentPage = 1;
-    this.totalPages = CATEGORIES.length;
+    this.totalPages = this.categories.length;
+  }
+
+  buildRoundItems(category) {
+    const paintings = this.paintingsService.getPaintingsByCategory(category.id);
+    const savedResults = this.storageService.getPaintingResults(this.mode);
+
+    return paintings.map((painting) => {
+      const saved = savedResults[painting.id];
+      const isCorrect = saved && typeof saved.isCorrect === 'boolean' ? saved.isCorrect : null;
+
+      return {
+        id: painting.id,
+        name: painting.name,
+        author: painting.author,
+        year: painting.year,
+        image: painting.image,
+        isCorrect,
+      };
+    });
   }
 
   render() {
-    const category = CATEGORIES[this.currentPage - 1] || CATEGORIES[0];
-    const results = loadPaintingResults(this.mode);
-    const items = buildRoundItems(category, results);
+    const category = this.categories[this.currentPage - 1] || this.categories[0];
+    const items = this.buildRoundItems(category);
 
     return scorePageTemplate({
       mode: this.mode,
@@ -64,7 +59,9 @@ export class ScorePage {
     if (grid) {
       grid.addEventListener('click', (event) => {
         const card = event.target.closest('[data-score-card]');
-        if (!card) return;
+        if (!card) {
+          return;
+        }
         card.classList.toggle('score-card--open');
       });
     }

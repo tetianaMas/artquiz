@@ -19,10 +19,11 @@ export function questionsPageTemplate({
   timeLeft,
   totalTime,
 }) {
+  const { painting, options } = question;
   const timerPercent = totalTime > 0 ? Math.round((timeLeft / totalTime) * 100) : 0;
   const promptText =
     mode === 'pictures'
-      ? `Which is ${question.author} picture?`
+      ? `Which is ${painting.author} picture?`
       : 'Who is the author of this picture?';
 
   const timerHtml = isTimed
@@ -44,7 +45,7 @@ export function questionsPageTemplate({
         <div class="questions-artwork-card">
           <img
             class="questions-artwork-img"
-            src="${question.image}"
+            src="${painting.image}"
             alt="Painting"
           >
           <div class="questions-dots" data-quiz-dots>
@@ -68,10 +69,11 @@ export function questionsPageTemplate({
       <section class="questions-content">
         <h1 class="questions-title">${promptText}</h1>
         ${artworkHtml}
-        ${questionOptionsTemplate(mode, question.options)}
+        ${questionOptionsTemplate(mode, options)}
       </section>
 
       ${footerTemplate()}
+      <div data-modal-root></div>
     </main>
   `;
 }

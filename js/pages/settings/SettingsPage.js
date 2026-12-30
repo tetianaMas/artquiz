@@ -1,33 +1,10 @@
+import { StorageService } from '../../services/storageService.js';
 import { settingsPageTemplate } from './settingsPageTemplate.js';
-
-const STORAGE_KEY = 'artquiz-settings';
-const DEFAULT_SETTINGS = {
-  volume: 40,
-  isTimed: true,
-  timeToAnswer: 20,
-};
-
-function loadSettings() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
-    const parsed = JSON.parse(raw);
-    return {
-      volume: typeof parsed.volume === 'number' ? parsed.volume : DEFAULT_SETTINGS.volume,
-      isTimed: typeof parsed.isTimed === 'boolean' ? parsed.isTimed : DEFAULT_SETTINGS.isTimed,
-      timeToAnswer:
-        typeof parsed.timeToAnswer === 'number'
-          ? parsed.timeToAnswer
-          : DEFAULT_SETTINGS.timeToAnswer,
-    };
-  } catch {
-    return { ...DEFAULT_SETTINGS };
-  }
-}
 
 export class SettingsPage {
   constructor() {
-    this.state = loadSettings();
+    this.storageService = new StorageService();
+    this.state = this.storageService.getSettings();
   }
 
   render() {
@@ -93,12 +70,12 @@ export class SettingsPage {
     });
 
     defaultBtn.addEventListener('click', () => {
-      this.state = { ...DEFAULT_SETTINGS };
+      this.state = this.storageService.getDefaultSettings();
       syncUI();
     });
 
     saveBtn.addEventListener('click', () => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+      this.storageService.saveSettings(this.state);
       saveBtn.textContent = 'Saved';
       setTimeout(() => {
         saveBtn.textContent = 'Save';

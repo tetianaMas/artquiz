@@ -2,10 +2,12 @@ import { HomePage } from '../pages/home/HomePage.js';
 import { SettingsPage } from '../pages/settings/SettingsPage.js';
 import { CategoriesPage } from '../pages/categories/CategoriesPage.js';
 import { QuestionsPage } from '../pages/questions/QuestionsPage.js';
+import { ScorePage } from '../pages/score/ScorePage.js';
 
 const routes = {
   home: () => new HomePage(),
   settings: () => new SettingsPage(),
+  score: () => new ScorePage(),
   'categories-artist': () => new CategoriesPage('artist'),
   'categories-pictures': () => new CategoriesPage('pictures'),
 };

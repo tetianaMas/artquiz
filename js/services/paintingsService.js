@@ -23,7 +23,7 @@ const PAINTINGS_BY_CATEGORY = {
     { name: 'Portrait of Pope Innocent X', author: 'Diego Velázquez', year: 1650 },
     { name: 'Portrait of a Cardinal', author: 'Raphael', year: 1511 },
     { name: "Whistler's Mother", author: 'James Abbott McNeill Whistler', year: 1871 },
-    { name: 'Self-Portrait with Bandaged Ear', author: 'Vincent van Gogh', year: 1889 },
+    { name: 'Self-Portrait', author: 'Vincent van Gogh', year: 1889 },
     { name: 'Madame X', author: 'John Singer Sargent', year: 1884 },
   ],
   landscape: [

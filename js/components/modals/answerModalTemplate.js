@@ -7,7 +7,7 @@ export function answerModalTemplate({ isCorrect, image, name, author, year }) {
     <div class="modal-backdrop" data-modal="answer">
       <div class="modal-card modal-card--answer">
         <div class="modal-artwork">
-          <img class="modal-artwork-img" src="${image}" alt="${name}">
+          <img class="modal-artwork-img" src="${image}" alt="${name}" data-artwork-img>
           <img class="modal-answer-badge" src="${badgeIcon}" alt="" width="60" height="60">
         </div>
         <h2 class="modal-artwork-title">${name}</h2>

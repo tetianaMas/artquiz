@@ -1,0 +1,56 @@
+*:has(> [data-artwork-img]) {
+  position: relative;
+}
+
+*:has(> [data-artwork-img])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    110deg,
+    rgba(244, 185, 155, 0.04) 20%,
+    rgba(244, 185, 155, 0.18) 50%,
+    rgba(244, 185, 155, 0.04) 80%
+  );
+  background-size: 200% 100%;
+  animation: loaderShimmer 1.6s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+*:has(> [data-artwork-img])::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  margin-left: -14px;
+  border: 2px solid rgba(244, 185, 155, 0.22);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: loaderSpin 0.9s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+*:has(> [data-artwork-img][data-loaded='true'])::before,
+*:has(> [data-artwork-img][data-loaded='true'])::after {
+  opacity: 0;
+  animation: none;
+}
+
+[data-artwork-img] {
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    filter var(--transition-base),
+    transform var(--transition-base);
+}
+
+[data-artwork-img][data-loaded='true'] {
+  opacity: 1;
+}

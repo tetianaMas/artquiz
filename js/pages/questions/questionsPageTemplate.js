@@ -47,6 +47,7 @@ export function questionsPageTemplate({
             class="questions-artwork-img"
             src="${painting.image}"
             alt="Painting"
+            data-artwork-img
           >
           <div class="questions-dots" data-quiz-dots>
             ${dotsHtml}

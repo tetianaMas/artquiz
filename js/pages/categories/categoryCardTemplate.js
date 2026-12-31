@@ -1,4 +1,4 @@
-export function categoryCardTemplate(category, score) {
+export function categoryCardTemplate(category, score, mode = 'artist') {
   const isPlayed = typeof score === 'number';
   
   return `
@@ -6,7 +6,7 @@ export function categoryCardTemplate(category, score) {
       <div class="category-card-header">
         <h2 class="category-card-title">${category.name}</h2>
         ${isPlayed
-      ? `<span class="category-card-score">${score}/${category.total}</span>`
+      ? `<a class="category-card-score" href="#score-${mode}-${category.id}">${score}/${category.total}</a>`
       : ''}
       </div>
       <button

@@ -91,13 +91,26 @@
   padding: 28px 20px 96px;
 }
 
-.categories-page-title {
+.categories-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   margin-bottom: 24px;
+}
+
+.categories-page-title {
   color: var(--color-text);
   font-size: 28px;
   font-weight: 600;
   line-height: 32px;
   letter-spacing: -0.5px;
+}
+
+.categories-mode-label {
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
 }
 
 .categories-grid {
@@ -319,20 +332,28 @@
 
 @media screen and (min-width: 1240px) {
   .categories-header {
-    padding: 30px 70px 0;
+    padding: 24px 70px 0;
   }
 
   .categories-content {
-    padding: 72px 70px 64px;
+    padding: 20px 70px 24px;
+  }
+
+  .categories-heading {
+    margin-bottom: 16px;
   }
 
   .categories-page-title {
     display: none;
   }
 
+  .categories-mode-label {
+    font-size: 18px;
+  }
+
   .categories-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 40px 24px;
+    gap: 24px 20px;
   }
 
   .category-card-title,

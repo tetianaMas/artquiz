@@ -7,7 +7,6 @@ import { ScorePage } from '../pages/score/ScorePage.js';
 const routes = {
   home: () => new HomePage(),
   settings: () => new SettingsPage(),
-  score: () => new ScorePage(),
   'categories-artist': () => new CategoriesPage('artist'),
   'categories-pictures': () => new CategoriesPage('pictures'),
 };
@@ -18,6 +17,15 @@ let currentPage = null;
 function resolvePageFactory(routeName) {
   if (routes[routeName]) {
     return { factory: routes[routeName], resolvedName: routeName };
+  }
+
+  const scoreMatch = routeName.match(/^score(?:-(artist|pictures)(?:-([a-z0-9-]+))?)?$/);
+  if (scoreMatch) {
+    const [, mode, categoryId] = scoreMatch;
+    return {
+      factory: () => new ScorePage(mode, categoryId),
+      resolvedName: routeName,
+    };
   }
 
   const quizMatch = routeName.match(/^quiz-(artist|pictures)-([a-z0-9-]+)$/);

@@ -3,6 +3,16 @@ export class StorageService {
     this.settingsKey = 'artquiz-settings';
     this.progressKey = 'artquiz-progress';
     this.resultsKey = 'artquiz-results';
+    this.lastModeKey = 'artquiz-last-mode';
+  }
+
+  getLastMode() {
+    const saved = localStorage.getItem(this.lastModeKey);
+    return saved === 'pictures' ? 'pictures' : 'artist';
+  }
+
+  saveLastMode(mode) {
+    localStorage.setItem(this.lastModeKey, mode);
   }
 
   getDefaultSettings() {
@@ -63,6 +73,23 @@ export class StorageService {
       return {};
     }
     return allResults[mode];
+  }
+
+  savePaintingResult(mode, painting, isCorrect) {
+    const allResults = this.readJson(this.resultsKey);
+    if (!allResults[mode]) {
+      allResults[mode] = {};
+    }
+
+    allResults[mode][painting.id] = {
+      name: painting.name,
+      author: painting.author,
+      year: painting.year,
+      image: painting.image,
+      isCorrect,
+    };
+
+    localStorage.setItem(this.resultsKey, JSON.stringify(allResults));
   }
 
   savePaintingResults(mode, items) {

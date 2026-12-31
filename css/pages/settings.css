@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  flex: 1;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--color-bg);
 }
 
@@ -376,10 +378,11 @@
 
 @media screen and (min-width: 1240px) {
   .settings-header {
-    padding: 40px 105px 0;
+    padding: 28px 105px 0;
   }
 
   .settings-content {
-    padding: 64px 105px 80px;
+    padding: 24px 105px 32px;
+    gap: 32px;
   }
 }

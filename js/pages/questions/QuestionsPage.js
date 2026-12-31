@@ -25,6 +25,7 @@ export class QuestionsPage {
     this.paintingsService = new PaintingsService();
     this.storageService = new StorageService();
     this.soundService = new SoundService();
+    this.storageService.saveLastMode(mode);
 
     this.settings = this.storageService.getSettings();
     this.questions = this.paintingsService.generateQuestions(categoryId);
@@ -168,6 +169,7 @@ export class QuestionsPage {
       image: painting.image,
       isCorrect,
     });
+    this.storageService.savePaintingResult(this.mode, painting, isCorrect);
 
     if (isCorrect) {
       this.soundService.playCorrect();

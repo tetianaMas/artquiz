@@ -291,36 +291,38 @@
 
 @media screen and (min-width: 1240px) {
   .questions-header {
-    padding: 40px 24px 0;
+    padding: 24px 24px 0;
   }
 
   .questions-content {
-    padding: 40px 24px 48px;
-    gap: 36px;
+    padding: 16px 24px 24px;
+    gap: 20px;
   }
 
   .questions-title {
-    font-size: 28px;
-    line-height: 34px;
+    font-size: 26px;
+    line-height: 32px;
   }
 
   .questions-artwork-card {
-    max-width: 825px;
+    max-width: 780px;
+    max-height: 46vh;
     aspect-ratio: 825 / 498;
   }
 
   .questions-options {
-    max-width: 825px;
-    gap: 24px 32px;
+    max-width: 780px;
+    gap: 16px 28px;
   }
 
   .question-option-btn {
-    min-height: 62px;
-    font-size: 20px;
+    min-height: 54px;
+    font-size: 18px;
   }
 
   .questions-pictures-grid {
-    max-width: 680px;
-    gap: 24px;
+    max-width: 560px;
+    max-height: 56vh;
+    gap: 16px;
   }
 }

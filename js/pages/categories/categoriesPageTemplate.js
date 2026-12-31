@@ -2,8 +2,9 @@ import { footerTemplate } from '../../components/footer/footerTemplate.js';
 import { categoryCardTemplate } from './categoryCardTemplate.js';
 
 export function categoriesPageTemplate({ mode, categories, progress }) {
+  const modeLabel = mode === 'pictures' ? 'Pictures Quiz' : 'Artist Quiz';
   const cardsHtml = categories
-    .map((category) => categoryCardTemplate(category, progress[category.id]))
+    .map((category) => categoryCardTemplate(category, progress[category.id], mode))
     .join('');
 
   return `
@@ -15,7 +16,7 @@ export function categoriesPageTemplate({ mode, categories, progress }) {
         <nav class="categories-nav">
           <a class="categories-nav-link" href="#home">Home</a>
           <a class="categories-nav-link categories-nav-link--active" href="#categories-${mode}">Categories</a>
-          <a class="categories-nav-link" href="#score">Score</a>
+          <a class="categories-nav-link" href="#score-${mode}">Score</a>
         </nav>
         <a class="categories-settings-btn" href="#settings">
           <img class="categories-settings-icon" src="./assets/svg/settings.svg" alt="" width="20" height="20">
@@ -23,7 +24,10 @@ export function categoriesPageTemplate({ mode, categories, progress }) {
       </header>
 
       <section class="categories-content">
-        <h1 class="categories-page-title">Categories</h1>
+        <div class="categories-heading">
+          <h1 class="categories-page-title">Categories</h1>
+          <span class="categories-mode-label">${modeLabel}</span>
+        </div>
         <div class="categories-grid" data-categories-grid>
           ${cardsHtml}
         </div>
@@ -38,7 +42,7 @@ export function categoriesPageTemplate({ mode, categories, progress }) {
           <span class="categories-tabbar-icon categories-tabbar-icon--categories"></span>
           <span>Categories</span>
         </a>
-        <a class="categories-tabbar-link" href="#score">
+        <a class="categories-tabbar-link" href="#score-${mode}">
           <span class="categories-tabbar-icon categories-tabbar-icon--score"></span>
           <span>Score</span>
         </a>

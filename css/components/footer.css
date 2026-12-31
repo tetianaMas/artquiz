@@ -1,10 +1,12 @@
 .app-footer {
   display: flex;
   flex-wrap: wrap;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 16px 20px;
+  margin-top: auto;
+  padding: 14px 20px;
   gap: 8px;
   border-top: 1px solid var(--color-border-subtle);
   background-color: var(--color-bg-footer);

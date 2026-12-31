@@ -7,6 +7,7 @@ export class CategoriesPage {
     this.mode = mode;
     this.categoriesService = new CategoriesService();
     this.storageService = new StorageService();
+    this.storageService.saveLastMode(mode);
     this.progress = this.storageService.getCategoryProgress(mode);
   }
 

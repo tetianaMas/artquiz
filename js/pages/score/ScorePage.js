@@ -4,14 +4,19 @@ import { StorageService } from '../../services/storageService.js';
 import { scorePageTemplate } from './scorePageTemplate.js';
 
 export class ScorePage {
-  constructor(mode = 'artist') {
-    this.mode = mode;
+  constructor(mode, initialCategoryId) {
     this.categoriesService = new CategoriesService();
     this.paintingsService = new PaintingsService();
     this.storageService = new StorageService();
+    this.mode = mode || this.storageService.getLastMode();
+    this.storageService.saveLastMode(this.mode);
     this.categories = this.categoriesService.getCategories();
-    this.currentPage = 1;
     this.totalPages = this.categories.length;
+    const foundIndex = initialCategoryId
+      ? this.categories.findIndex((category) => category.id === initialCategoryId)
+      : -1;
+    this.currentPage = foundIndex >= 0 ? foundIndex + 1 : 1;
+    this.handleOutsideClick = null;
   }
 
   buildRoundItems(category) {
@@ -47,6 +52,7 @@ export class ScorePage {
   }
 
   rerender(root) {
+    this.destroy();
     root.innerHTML = '';
     root.insertAdjacentHTML('beforeend', this.render());
     this.bindEvents(root);
@@ -62,8 +68,23 @@ export class ScorePage {
         if (!card) {
           return;
         }
-        card.classList.toggle('score-card--open');
+        const wasOpen = card.classList.contains('score-card--open');
+        grid
+          .querySelectorAll('.score-card--open')
+          .forEach((openCard) => openCard.classList.remove('score-card--open'));
+        if (!wasOpen) {
+          card.classList.add('score-card--open');
+        }
       });
+
+      this.handleOutsideClick = (event) => {
+        if (!event.target.closest('[data-score-card]')) {
+          grid
+            .querySelectorAll('.score-card--open')
+            .forEach((openCard) => openCard.classList.remove('score-card--open'));
+        }
+      };
+      document.addEventListener('click', this.handleOutsideClick);
     }
 
     if (pagination) {
@@ -89,6 +110,13 @@ export class ScorePage {
           this.rerender(root);
         }
       });
+    }
+  }
+
+  destroy() {
+    if (this.handleOutsideClick) {
+      document.removeEventListener('click', this.handleOutsideClick);
+      this.handleOutsideClick = null;
     }
   }
 }

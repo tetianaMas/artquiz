@@ -28,6 +28,10 @@
   white-space: nowrap;
 }
 
+.score-mode-label {
+  color: var(--color-accent);
+}
+
 .score-back-icon {
   display: block;
   width: 20px;
@@ -87,20 +91,13 @@
 
 .score-card-indicator {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--color-bg);
-}
-
-.score-card-indicator--correct {
-  background-color: var(--color-success);
-}
-
-.score-card-indicator--wrong {
-  background-color: var(--color-error);
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
 .score-card-overlay {
@@ -245,13 +242,13 @@
 
 @media screen and (min-width: 1240px) {
   .score-content {
-    padding: 40px 70px 64px;
-    gap: 28px;
+    padding: 20px 70px 24px;
+    gap: 18px;
   }
 
   .score-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 24px;
+    gap: 20px;
   }
 
   .score-card-overlay {

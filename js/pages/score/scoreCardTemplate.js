@@ -7,7 +7,7 @@ export function scoreCardTemplate(item) {
       : ' score-card--played score-card--wrong'
     : '';
   const indicatorHtml = isPlayed
-    ? `<span class="score-card-indicator score-card-indicator--${isCorrect ? 'correct' : 'wrong'}"></span>`
+    ? `<img class="score-card-indicator" src="./assets/svg/${isCorrect ? 'check-circle' : 'cross-circle'}.svg" alt="" width="24" height="24">`
     : '';
   const overlayHtml = isPlayed
     ? `

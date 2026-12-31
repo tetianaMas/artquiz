@@ -5,6 +5,7 @@
 }
 
 html {
+  height: 100%;
   font-family: var(--font-primary);
   font-size: 16px;
   font-optical-sizing: auto;
@@ -13,10 +14,27 @@ html {
 }
 
 body {
+  height: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--color-text);
   background-color: var(--color-bg);
   line-height: 1.5;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 ul,

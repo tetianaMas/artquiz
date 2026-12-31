@@ -137,7 +137,7 @@ export class QuestionsPage {
     this.recordAnswer(isCorrect);
     this.feedbackTimeoutId = window.setTimeout(() => {
       this.openAnswerModal(root, modalRoot, isCorrect);
-    }, 450);
+    }, 300);
   }
 
   handleTimeout(root, modalRoot) {

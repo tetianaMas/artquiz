@@ -198,7 +198,7 @@ export class PaintingsService {
     const roundPaintings = this.getPaintingsByCategory(categoryId);
 
     return roundPaintings.map((correctPainting) => {
-      const wrongOptions = this.pickWrongOptions(correctPainting.author);
+      const wrongOptions = this.pickWrongOptions(roundPaintings, correctPainting.author);
       const options = Utils.shuffle([correctPainting, ...wrongOptions]);
       const correctIndex = options.findIndex((item) => item.id === correctPainting.id);
 
@@ -210,8 +210,8 @@ export class PaintingsService {
     });
   }
 
-  pickWrongOptions(correctAuthor) {
-    const shuffled = Utils.shuffle(this.paintings);
+  pickWrongOptions(pool, correctAuthor) {
+    const shuffled = Utils.shuffle(pool);
     const wrongOptions = [];
     const usedAuthors = [correctAuthor];
 

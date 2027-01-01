@@ -10,7 +10,7 @@ import { gameOverModalTemplate } from '../../components/modals/gameOverModalTemp
 import { questionsPageTemplate } from './questionsPageTemplate.js';
 
 function formatTime(seconds) {
-  const sec = seconds > 0 ? sec : 0;
+  const sec = seconds > 0 ? seconds : 0;
   const mins = Math.floor(sec / 60);
   const num = sec % 60;
   const secs = num < 10 ? `0${num}` : `${num}`;

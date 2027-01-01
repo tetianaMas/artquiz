@@ -53,11 +53,6 @@
   transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
-.modal-close-btn:hover {
-  transform: rotate(90deg);
-  opacity: 0.85;
-}
-
 .modal-close-icon {
   display: block;
   width: 24px;
@@ -183,23 +178,10 @@
   color: var(--color-text);
 }
 
-.modal-btn--secondary:hover {
-  border-color: var(--color-white);
-  background-color: rgba(248, 250, 252, 0.12);
-  transform: translateY(-4px);
-}
-
 .modal-btn--primary {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
   color: var(--color-bg);
-}
-
-.modal-btn--primary:hover {
-  border-color: var(--color-accent-hover);
-  background-color: var(--color-accent-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px var(--color-accent-shadow);
 }
 
 .modal-btn:active {
@@ -250,5 +232,25 @@
   .modal-btn {
     font-size: 18px;
     padding: 18px 32px;
+  }
+}
+
+@media (hover: hover) {
+  .modal-close-btn:hover {
+    transform: rotate(90deg);
+    opacity: 0.85;
+  }
+
+  .modal-btn--secondary:hover {
+    border-color: var(--color-white);
+    background-color: rgba(248, 250, 252, 0.12);
+    transform: translateY(-4px);
+  }
+
+  .modal-btn--primary:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px var(--color-accent-shadow);
   }
 }

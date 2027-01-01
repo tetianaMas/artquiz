@@ -19,11 +19,6 @@
   transition: opacity var(--transition-base), transform var(--transition-base);
 }
 
-.score-back-link:hover {
-  opacity: 0.8;
-  transform: translateX(-3px);
-}
-
 .score-back-label {
   white-space: nowrap;
 }
@@ -68,10 +63,6 @@
   cursor: pointer;
 }
 
-.score-card[data-score-card]:hover {
-  transform: translateY(-4px);
-}
-
 .score-card-img {
   display: block;
   width: 100%;
@@ -84,10 +75,6 @@
 
 .score-card--played .score-card-img {
   filter: grayscale(0%);
-}
-
-.score-card[data-score-card]:hover .score-card-img {
-  transform: scale(1.04);
 }
 
 .score-card-indicator {
@@ -173,11 +160,6 @@
     color var(--transition-base);
 }
 
-.score-page-btn:hover:not(:disabled):not(.score-page-btn--active) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 .score-page-btn--active {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
@@ -254,5 +236,25 @@
 
   .score-card-overlay {
     padding: 20px 18px;
+  }
+}
+
+@media (hover: hover) {
+  .score-back-link:hover {
+    opacity: 0.8;
+    transform: translateX(-3px);
+  }
+
+  .score-card[data-score-card]:hover {
+    transform: translateY(-4px);
+  }
+
+  .score-card[data-score-card]:hover .score-card-img {
+    transform: scale(1.04);
+  }
+
+  .score-page-btn:hover:not(:disabled):not(.score-page-btn--active) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 }

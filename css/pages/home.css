@@ -51,11 +51,6 @@
     background-color var(--transition-base);
 }
 
-.home .settings-btn:hover {
-  transform: rotate(45deg);
-  border-color: var(--color-border-light);
-}
-
 .home .settings-icon {
   display: block;
   width: 20px;
@@ -138,13 +133,6 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-.home .artists-btn:hover {
-  border-color: var(--color-white);
-  background-color: rgba(248, 250, 252, 0.12);
-  transform: translateY(-6px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
 .home .artists-btn:active {
   transform: translateY(0);
 }
@@ -153,13 +141,6 @@
   border-color: var(--color-accent);
   background-color: var(--color-accent);
   color: var(--color-bg);
-}
-
-.home .pictures-btn:hover {
-  border-color: var(--color-accent-hover);
-  background-color: var(--color-accent-hover);
-  transform: translateY(-6px);
-  box-shadow: 0 8px 24px var(--color-accent-shadow);
 }
 
 .home .pictures-btn:active {
@@ -180,5 +161,26 @@
 
   .home .buttons-wrapper {
     flex-direction: row;
+  }
+}
+
+@media (hover: hover) {
+  .home .settings-btn:hover {
+    transform: rotate(45deg);
+    border-color: var(--color-border-light);
+  }
+
+  .home .artists-btn:hover {
+    border-color: var(--color-white);
+    background-color: rgba(248, 250, 252, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .home .pictures-btn:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px var(--color-accent-shadow);
   }
 }

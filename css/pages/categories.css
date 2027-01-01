@@ -44,12 +44,8 @@
   transition: color var(--transition-base);
 }
 
-.categories-nav-link:hover,
 .categories-nav-link--active {
   color: var(--color-accent);
-}
-
-.categories-nav-link--active {
   font-weight: 600;
 }
 
@@ -68,11 +64,6 @@
   transition:
     transform var(--transition-base),
     border-color var(--transition-base);
-}
-
-.categories-settings-btn:hover {
-  transform: rotate(45deg);
-  border-color: var(--color-border-light);
 }
 
 .categories-settings-icon {
@@ -169,12 +160,6 @@
     box-shadow var(--transition-base);
 }
 
-.category-card-media:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-accent);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-
 .category-card-img {
   display: block;
   width: 100%;
@@ -188,10 +173,6 @@
 
 .category-card--played .category-card-img {
   filter: grayscale(0%);
-}
-
-.category-card-media:hover .category-card-img {
-  transform: scale(1.04);
 }
 
 .category-card-overlay {
@@ -213,7 +194,6 @@
   transition: transform var(--transition-base);
 }
 
-.category-card-media:hover .category-card-overlay,
 .category-card-media:focus-visible .category-card-overlay {
   transform: translateY(0);
 }
@@ -256,8 +236,7 @@
   transition: color var(--transition-base);
 }
 
-.categories-tabbar-link--active,
-.categories-tabbar-link:hover {
+.categories-tabbar-link--active {
   color: var(--color-accent);
 }
 
@@ -359,5 +338,31 @@
   .category-card-title,
   .category-card-score {
     font-size: 19px;
+  }
+}
+
+@media (hover: hover) {
+  .categories-nav-link:hover,
+  .categories-tabbar-link:hover {
+    color: var(--color-accent);
+  }
+
+  .categories-settings-btn:hover {
+    transform: rotate(45deg);
+    border-color: var(--color-border-light);
+  }
+
+  .category-card-media:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .category-card-media:hover .category-card-img {
+    transform: scale(1.04);
+  }
+
+  .category-card-media:hover .category-card-overlay {
+    transform: translateY(0);
   }
 }

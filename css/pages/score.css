@@ -173,16 +173,16 @@
     color var(--transition-base);
 }
 
-.score-page-btn:hover:not(:disabled) {
+.score-page-btn:hover:not(:disabled):not(.score-page-btn--active) {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
-.score-page-btn--active,
-.score-page-btn--active:hover {
+.score-page-btn--active {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
   color: var(--color-bg);
+  cursor: default;
 }
 
 .score-page-btn:disabled {

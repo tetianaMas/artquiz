@@ -19,7 +19,7 @@ export function scoreCardTemplate(item) {
 
   return `
     <article class="score-card${cardStateClass}"${isPlayed ? ` data-score-card="${item.id}"` : ''}>
-      <img class="score-card-img" src="${item.image}" alt="${item.name}" data-artwork-img>
+      <img class="score-card-img" src="${item.image}" alt="${item.name}" decoding="async" data-artwork-img>
       ${indicatorHtml}
       ${overlayHtml}
     </article>

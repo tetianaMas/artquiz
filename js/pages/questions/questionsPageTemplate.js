@@ -41,6 +41,7 @@ export function questionsPageTemplate({
             class="questions-artwork-img"
             src="${painting.image}"
             alt="Painting"
+            decoding="async"
             data-artwork-img
           >
           <div class="questions-dots" data-quiz-dots>

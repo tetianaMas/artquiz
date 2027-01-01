@@ -18,6 +18,7 @@ export function categoryCardTemplate(category, score, mode = 'artist') {
           class="category-card-img"
           src="${category.image}"
           alt="${category.name}"
+          decoding="async"
           data-artwork-img
         >
         ${isPlayed

@@ -12,6 +12,7 @@ export function questionOptionsTemplate(mode, options) {
             class="question-picture-img"
             src="${option.image}"
             alt="${option.name || `Option ${index + 1}`}"
+            decoding="async"
             data-artwork-img
           >
         </button>`

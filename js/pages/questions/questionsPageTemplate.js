@@ -1,13 +1,7 @@
 import { footerTemplate } from '../../components/footer/footerTemplate.js';
+import { Utils } from '../../utils/utils.js';
 import { questionDotsTemplate } from './questionDotsTemplate.js';
 import { questionOptionsTemplate } from './questionOptionsTemplate.js';
-
-function formatTime(seconds) {
-  const safeSeconds = Math.max(0, seconds);
-  const mins = Math.floor(safeSeconds / 60);
-  const secs = String(safeSeconds % 60).padStart(2, '0');
-  return `${mins}:${secs}`;
-}
 
 export function questionsPageTemplate({
   mode,
@@ -35,7 +29,7 @@ export function questionsPageTemplate({
           style="--timer-percent: ${timerPercent}%"
         ></div>
       </div>
-      <span class="questions-timer-text" data-quiz-timer-text>${formatTime(timeLeft)}</span>`
+      <span class="questions-timer-text" data-quiz-timer-text>${Utils.formatTime(timeLeft)}</span>`
     : '';
 
   const dotsHtml = questionDotsTemplate(total, currentIndex, answers);

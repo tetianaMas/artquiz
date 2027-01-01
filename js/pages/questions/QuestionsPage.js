@@ -7,15 +7,8 @@ import { answerModalTemplate } from '../../components/modals/answerModalTemplate
 import { resultModalTemplate } from '../../components/modals/resultModalTemplate.js';
 import { grandResultModalTemplate } from '../../components/modals/grandResultModalTemplate.js';
 import { gameOverModalTemplate } from '../../components/modals/gameOverModalTemplate.js';
+import { Utils } from '../../utils/utils.js';
 import { questionsPageTemplate } from './questionsPageTemplate.js';
-
-function formatTime(seconds) {
-  const sec = seconds > 0 ? seconds : 0;
-  const mins = Math.floor(sec / 60);
-  const num = sec % 60;
-  const secs = num < 10 ? `0${num}` : `${num}`;
-  return `${mins}:${secs}`;
-}
 
 export class QuestionsPage {
   constructor(mode = 'artist', categoryId = 'portrait') {
@@ -109,7 +102,7 @@ export class QuestionsPage {
       this.timeLeft -= 1;
       const percent = Math.round((this.timeLeft / this.settings.timeToAnswer) * 100);
       timerBar.style.setProperty('--timer-percent', `${percent}%`);
-      timerText.textContent = formatTime(this.timeLeft);
+      timerText.textContent = Utils.formatTime(this.timeLeft);
     }, 1000);
   }
 

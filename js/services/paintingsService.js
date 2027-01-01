@@ -1,3 +1,5 @@
+import { Utils } from '../utils/utils.js';
+
 const FOLDERS = {
   portrait: 'portraits',
   landscape: 'landscapes',
@@ -192,23 +194,12 @@ export class PaintingsService {
     return this.paintings.filter((painting) => painting.categoryId === categoryId);
   }
 
-  shuffle(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i -= 1) {
-      const randomIndex = Math.floor(Math.random() * (i + 1));
-      const temp = copy[i];
-      copy[i] = copy[randomIndex];
-      copy[randomIndex] = temp;
-    }
-    return copy;
-  }
-
   generateQuestions(categoryId) {
     const roundPaintings = this.getPaintingsByCategory(categoryId);
 
     return roundPaintings.map((correctPainting) => {
       const wrongOptions = this.pickWrongOptions(correctPainting.author);
-      const options = this.shuffle([correctPainting, ...wrongOptions]);
+      const options = Utils.shuffle([correctPainting, ...wrongOptions]);
       const correctIndex = options.findIndex((item) => item.id === correctPainting.id);
 
       return {
@@ -220,7 +211,7 @@ export class PaintingsService {
   }
 
   pickWrongOptions(correctAuthor) {
-    const shuffled = this.shuffle(this.paintings);
+    const shuffled = Utils.shuffle(this.paintings);
     const wrongOptions = [];
     const usedAuthors = [correctAuthor];
 
